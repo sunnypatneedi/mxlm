@@ -1,0 +1,46 @@
+# --- Python ---
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- mxlm: personal data (NEVER commit) ---
+# State, harvest metadata, training data, browser auth, absorbed wiki, raw entries
+.mxlm/
+entries/
+wiki/
+# Anything dropped into `data/` is considered personal-by-default.
+# The only exception is the `data/samples/` directory, which holds the
+# fictional examples that ship with the repo. If you create your own sample
+# files, put them under `data/samples/` so they stay tracked. Anything else
+# in `data/` is ignored.
+data/*
+!data/samples/
+
+# Generated knowledge graphs (contain absolute paths)
+docs/graph/
+src/mxlm/graphify-out/
+
+# Local registry (the user's actual project list)
+registry.yaml
+
+# Anything that looks like an export from a personal account
+*-export*.json
+*-export*.har
+*chat.db
+History
+Bookmarks
+
+# --- Editors / OS ---
+.DS_Store
+.idea/
+.vscode/
+*.swp

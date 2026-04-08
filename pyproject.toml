@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mxlm"
+version = "0.1.0"
+description = "Private knowledge wiki powered by local LLM"
+requires-python = ">=3.10"
+dependencies = [
+    "openai>=1.0",
+    "pyyaml>=6.0",
+    "playwright>=1.40",
+    "mcp[cli]>=1.0",
+    "huggingface_hub>=0.20",
+    "ddgs>=9.0",
+    "rumps>=0.4",
+]
+
+[project.scripts]
+mxlm = "mxlm.cli:main"
+mxlm-mcp = "mxlm.mcp_server:main"
+mxlm-menubar = "mxlm.menubar:main"

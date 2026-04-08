@@ -1,0 +1,43 @@
+# mxlm app registry — example
+#
+# The app registry is the source of truth for `mxlm apps` and the App Factory
+# section of the dashboard. It tracks every project you maintain so mxlm can
+# scaffold roadmaps, run health checks, and propose new projects.
+#
+# Copy this file to `registry.yaml` in your mxlm root and replace the entries
+# with your own projects. None of these fields are required — only `status`
+# and `path` are used by `mxlm apps health` and `mxlm graph build`.
+#
+# Status values:
+#   critical    — production, paged when broken
+#   maintained  — actively shipped, not yet critical
+#   active      — under development, not shipped
+#   dormant     — paused but not killed
+#   frozen      — read-only / archived
+#   proposed    — auto-suggested by mxlm, awaiting approval
+#   prototyped  — quick prototype, not yet committed to
+
+apps:
+  example-web-app:
+    status: maintained
+    path: ~/workspace/example-web-app
+    description: An example web application
+    stack: node
+    priority: high
+    rules:
+      - Run tests before committing
+      - Follow existing PR conventions
+
+  example-cli-tool:
+    status: active
+    path: ~/workspace/example-cli-tool
+    description: An example command-line tool
+    stack: python
+    priority: medium
+
+  example-archived-project:
+    status: frozen
+    path: ~/workspace/example-archived-project
+    description: An older project kept for reference
+    rules:
+      - Reference only — do not modify
