@@ -1,5 +1,7 @@
 # mxlm — My eXtension Language Model
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 **A private knowledge wiki and personal app factory that runs entirely on your machine.**
 
 mxlm harvests your personal data — messages, emails, bookmarks, browsing history, AI conversations, code — synthesizes it into a living Wikipedia about your life using a local LLM, and (optionally) fine-tunes a LoRA adapter so the model weights start to reflect your voice and reasoning.
