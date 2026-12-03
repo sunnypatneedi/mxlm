@@ -24,9 +24,18 @@ PLIST_NAME = "com.mxlm.harvest"
 PLIST_DIR = Path.home() / "Library" / "LaunchAgents"
 
 # Sources that can be harvested incrementally (have meaningful deltas)
-DELTA_SOURCES = ["imessage", "notes", "chrome", "safari"]
+# `sessions` (Claude Code transcripts) is time-critical: Claude Code prunes
+# ~/.claude/projects/ on its own retention timer (30 days by default), so any
+# session not harvested before that fires is gone for good. It has to run on the
+# schedule, not by hand.
+DELTA_SOURCES = ["imessage", "notes", "chrome", "safari", "sessions"]
 # Sources that need the full harvest each time but are API-based
 API_SOURCES = ["github"]
+# Sources that CANNOT run unattended — they need a human-supplied export file or
+# an interactive login, so the scheduler must skip them. Listed explicitly rather
+# than by omission: see scripts/validate_source_coverage.py, which fails if a
+# registered harvester appears in none of these three lists.
+MANUAL_SOURCES = ["chatgpt", "gmail", "meta", "x", "memories"]
 
 
 def get_last_harvest(state_dir: Path, source: str) -> str | None:
