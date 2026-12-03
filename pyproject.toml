@@ -6,6 +6,7 @@ build-backend = "hatchling.build"
 name = "mxlm"
 version = "0.1.0"
 description = "Private knowledge wiki powered by local LLM"
+license = "MIT"
 requires-python = ">=3.10"
 dependencies = [
     "openai>=1.0",
