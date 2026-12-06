@@ -44,3 +44,19 @@ Bookmarks
 .idea/
 .vscode/
 *.swp
+
+# --- secrets (never commit) ---
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets.yaml
+
+# --- local agent / editor state: kept on disk, never published ---
+.claude/logs/
+.claude/settings.local.json
+.obsidian/
+
+# --- local-only scripts: kept on disk, never published ---
+scripts/local-jobs/
